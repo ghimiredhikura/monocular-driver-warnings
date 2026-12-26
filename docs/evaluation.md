@@ -40,4 +40,35 @@ The console reports the prefix, frame count, elapsed seconds, throughput and sou
 
 ## Desktop comparison
 
-The desktop replay uses full-frame resizing and a full cascade search for each frame. The [framewise baseline](../verification/baseline.cpp) is a separate Windows program. Compile it with the same OpenCV 4.0.1 headers and `opencv_world401.lib`, then run it from the directory containing the highway file and cascade with `ffmpeg.exe` on PATH. It counts frames containing any accepted vehicle and frames containing any estimate below 8 m. The desktop and ARM builds use different OpenCV versions and compilers.
+The desktop replay uses full-frame resizing and a full cascade search for each frame. The [framewise baseline](../tests/baseline.cpp) is a separate Windows program. Compile it with the same OpenCV 4.0.1 headers and `opencv_world401.lib`, then run it from the directory containing the highway file and cascade with `ffmpeg.exe` on PATH. It counts frames containing any accepted vehicle and frames containing any estimate below 8 m. The desktop and ARM builds use different OpenCV versions and compilers.
+
+## Results on the Pi 3B+
+
+Throughput includes decoding and all three warning functions. Reference and queued rates pool two passes per clip. The middle column is a single pass with cropped resizing and restricted scale search.
+
+| Sequence | Frames | Reference (fps) | Crop/search (fps) | Queued (fps) | Gain |
+|:--|--:|--:|--:|--:|--:|
+| April highway | 1,805 | 7.2 | 10.9 | 14.0 | 1.94× |
+| White marking | 221 | 11.4 | 20.6 | 24.0 | 2.11× |
+| Yellow marking | 681 | 11.2 | 19.6 | 22.7 | 2.02× |
+| Challenge | 251 | 9.9 | 16.2 | 18.8 | 1.90× |
+
+The optimized path retains all four highway proximity intervals, with a maximum onset shift of two frames. Active warning frames overlap on 491 of 498 frames where either Pi mode warns. Both modes agree on lane availability for all 2,958 road frames. Throughput remains below the 25–30 fps source rates.
+
+[Controlled lead departure](https://ghimiredeepak.com.np/assets/videos/projects/driver-assistance/start-check.mp4) · The alert appears once at 3.72 s, 1.22 s after the imposed motion begins.
+
+## Scope
+
+The fixed image geometry and width-to-range calibration are camera-specific. FCW represents proximity. The experiments measure agreement between implementations and processing speed. The videos lack independently labelled hazards. This research prototype is for offline evaluation.
+
+## Citation
+
+```bibtex
+@techreport{ghimire_monocular_driver_warnings,
+  author      = {Deepak Ghimire},
+  title       = {Monocular Driver Warnings on Embedded Hardware},
+  institution = {Korea Electronics Technology Institute},
+  type        = {Technical report},
+  url         = {https://ghimiredeepak.com.np/assets/docs/monocular-driver-warnings.pdf}
+}
+```
