@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying technical report when using this software."
+title: "Monocular Driver Warnings on Embedded Hardware"
+type: software
+authors:
+  - family-names: Ghimire
+    given-names: Deepak
+version: 1.0.0
+repository-code: "https://github.com/ghimiredhikura/monocular-driver-warnings"
+preferred-citation:
+  type: report
+  title: "Monocular Driver Warnings on Embedded Hardware"
+  authors:
+    - family-names: Ghimire
+      given-names: Deepak
+  institution:
+    name: Korea Electronics Technology Institute
+  url: "https://ghimiredeepak.com.np/assets/docs/monocular-driver-warnings.pdf"

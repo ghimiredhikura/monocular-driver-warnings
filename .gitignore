@@ -1,0 +1,15 @@
+bin/
+obj/
+deps/
+.vs/
+*.user
+*.exe
+*.obj
+*.dll
+*.avi
+*.mp4
+*.pyc
+data/
+headless/bench
+/*.csv
+!results/**/*.csv

@@ -1,0 +1,8 @@
+*.xml -text whitespace=cr-at-eol
+*.jpg binary
+*.sln text eol=crlf
+*.vcxproj text eol=crlf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.py text eol=lf
+Makefile text eol=lf
